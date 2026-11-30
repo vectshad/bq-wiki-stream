@@ -90,7 +90,9 @@ A 5-minute replay of enwiki edit + new returned 583 rows (1.8/s, Monday morning 
 - **GitHub schedule reliability (measured 2026-11-16/17):** in 19 hours only 2 scheduled runs started (expected ~76),
   6.7 hours apart. GitHub delays or drops scheduled runs under load and does so more for low-activity repos. Data
   completeness is not affected (the collector replays from the last loaded event: 0 gaps over 60 s in 184k events), but
-  freshness is: the dashboard can be hours behind. Manual `workflow_dispatch` runs always start immediately.
+  freshness is: the dashboard can be hours behind. Manual `workflow_dispatch` runs always start immediately. Because
+  of this, `sources.yml` warns at 3 h and errors at 24 h, and `daily-checks.yml` runs `dbt build --select staging`
+  before `dbt source freshness` so a stale-source alert never blocks renewing the staging view.
 
 ### First real load (2026-11-16, Monday ~08:30 UTC)
 - 60-minute bootstrap: 7,896 rows in one load job, every event id distinct, every 10-minute bucket filled.
